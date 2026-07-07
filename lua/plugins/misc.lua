@@ -1,5 +1,6 @@
 return {
 	{ "glacambre/firenvim", build = ":call firenvim#install(0)" },
+	{ "ii14/neorepl.nvim" },
 	{ "shortcuts/no-neck-pain.nvim", version = "*", opts = {
 		width = 150,
 	} },
