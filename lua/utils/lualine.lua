@@ -1,5 +1,3 @@
--- lualine config ~~stolen~~ borrowed from edr3x
-
 return {
 	"nvim-lualine/lualine.nvim",
 	dependencies = { "nvim-tree/nvim-web-devicons", "VonHeikemen/fine-cmdline.nvim" },
@@ -19,7 +17,7 @@ return {
 
 		local lspStatus = {
 			function()
-				local msg = "No LSP detected"
+				local msg = "" -- was "No LSP detected", dropped for the gospel of minimalism
 				local buf_ft = vim.api.nvim_get_option_value("filetype", {})
 				local clients = vim.lsp.get_clients()
 				if next(clients) == nil then
@@ -33,14 +31,14 @@ return {
 				end
 				return msg
 			end,
-			icon = " ",
+			icon = " ",
 			color = { fg = "#d3d3d3" },
 		}
-		-- set StatusLine to be transparent
-		local transparent = function()
+		local theme = function()
 			vim.api.nvim_create_autocmd({ "UiEnter", "ColorScheme" }, {
 				callback = function()
-					vim.api.nvim_set_hl(0, "StatusLine", { bg = "NONE" })
+					vim.api.nvim_set_hl(0, "StatusLine", { bg = "#101218" })
+					-- vim.api.nvim_set_hl(0, "StatusLine", { bg = "NONE" }) -- gets you transparent lualine
 				end,
 			})
 
@@ -90,30 +88,19 @@ return {
 			},
 		}
 
-		local diagnostic = {
-			"diagnostics",
-			symbols = {
-				error = " ",
-				warn = " ",
-				info = " ",
-				hint = " ",
-			},
-			icon = "|",
-		}
-
 		local diff = {
 			"diff",
 			symbols = {
-				added = " ",
-				modified = " ",
-				removed = " ",
+				added = "+",
+				removed = "-",
+				modified = "M ",
 			},
 		}
 
 		return {
 			options = {
 				icons_enabled = true,
-				theme = transparent(),
+				theme = theme(),
 				component_separators = { left = "", right = "" },
 				section_separators = { left = "", right = "" },
 				disabled_filetypes = { "alpha", "lazy", "mason" },
@@ -122,11 +109,11 @@ return {
 			},
 			sections = {
 				lualine_a = { "mode" },
-				lualine_b = { "branch" },
+				lualine_b = { "" },
 				lualine_c = { buffer },
-				lualine_x = { diff, diagnostic },
-				lualine_y = { lspStatus, copilotStatus, "filetype", "location" },
-				lualine_z = { "progress" },
+				lualine_x = { diff },
+				lualine_y = { copilotStatus, lspStatus, "" },
+				lualine_z = { "branch" },
 			},
 		}
 	end,
