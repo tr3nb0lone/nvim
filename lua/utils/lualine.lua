@@ -37,7 +37,7 @@ return {
 		local theme = function()
 			vim.api.nvim_create_autocmd({ "UiEnter", "ColorScheme" }, {
 				callback = function()
-					vim.api.nvim_set_hl(0, "StatusLine", { bg = "#101218" })
+					vim.api.nvim_set_hl(0, "StatusLine", { bg = "#121213" })
 					-- vim.api.nvim_set_hl(0, "StatusLine", { bg = "NONE" }) -- gets you transparent lualine
 				end,
 			})
@@ -93,7 +93,7 @@ return {
 			symbols = {
 				added = "+",
 				removed = "-",
-				modified = "M ",
+				modified = "",
 			},
 		}
 
@@ -103,7 +103,7 @@ return {
 				theme = theme(),
 				component_separators = { left = "", right = "" },
 				section_separators = { left = "", right = "" },
-				disabled_filetypes = { "alpha", "lazy", "mason" },
+				disabled_filetypes = { "alpha", "lazy", "mason", "snacks_dashboard" },
 				always_divide_middle = true,
 				globalstatus = true,
 			},

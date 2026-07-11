@@ -11,6 +11,7 @@ return {
 			lua = { "stylua" },
 			python = { "isort", "black" },
 			go = { "goimports", "gofumpt" },
+			rust = { "rustfmt" },
 		},
 		format_on_save = {
 			timeout_ms = 6000,
