@@ -2,20 +2,11 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 vim.cmd.colorscheme = "oxocarbon"
 
--- Bootstrap lazy.nvim
+-- Bootstrap lazy.nvim w/o a prpper err handling
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
 	local lazyrepo = "https://github.com/folke/lazy.nvim.git"
 	local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
-	if vim.v.shell_error ~= 0 then
-		vim.api.nvim_echo({
-			{ "Failed to clone lazy.nvim:\n", "ErrorMsg" },
-			{ out, "WarningMsg" },
-			{ "\nPress any key to exit..." },
-		}, true, {})
-		vim.fn.getchar()
-		os.exit(1)
-	end
 end
 vim.opt.rtp:prepend(lazypath)
 
@@ -27,6 +18,16 @@ require("lazy").setup({
 		{ import = "utils" },
 		{ "folke/todo-comments.nvim", opts = {} },
 	},
-	-- colorscheme that will be used when installing plugins.
+
+	git = {
+		timeout = 600,
+		url_format = "https://github.com/%s.git",
+		throttle = {
+			enabled = true,
+			rate = 5,
+			duration = 5 * 1000, -- in ms
+		},
+	},
 	install = { colorscheme = { "habamax" } },
+	change_detection = { notify = false },
 })
