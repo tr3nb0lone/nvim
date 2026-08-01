@@ -3,8 +3,8 @@ local opts = { noremap = true, silent = true }
 
 -- General remapps:
 map("n", "<leader>so", ":source <CR>", { desc = "[S]ource the config." })
-map("n", "<leader>o", ":Oil <CR>", { desc = "Launch [O]il.nvim" })
 map("n", "<leader>rs", ":resize <CR>", { desc = "Zoom In / Resize" })
+map("n", "<ESC>", ":nohl<CR>", { desc = "Clear Highlight(s)" })
 
 -- Diagnostics / QF:
 map("n", "<leader>td", function()

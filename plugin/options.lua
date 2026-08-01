@@ -5,7 +5,6 @@ local set = vim.opt
 v.schedule(function()
 	vim.opt.clipboard = "unnamedplus"
 end)
-v.api.nvim_set_hl(0, "CursorLineNr", { fg = "white", bg = "none" })
 
 -- relative number (essential)
 set.number = true
@@ -30,6 +29,9 @@ set.swapfile = false
 set.undolevels = 10000
 set.undodir = os.getenv("HOME") .. "/.nvim/undodir"
 
+set.signcolumn = "yes"
+set.scrolloff = 8
+
 -- cmdline
 set.pumborder = "single"
 set.pumheight = 7
@@ -43,3 +45,7 @@ vim.cmd("colorscheme oxocarbon")
 
 -- workaround for a common problem faced with nvim's terminal:
 v.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { noremap = true })
+
+-- hl-groups 4 me:
+vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })

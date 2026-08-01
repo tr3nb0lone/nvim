@@ -58,15 +58,7 @@ return {
 			desc = "99: Generate a Tutorial",
 		},
 		{
-			"<leader>9vv",
-			function()
-				require("99").visual()
-			end,
-			mode = "v",
-			desc = "99: Visual.",
-		},
-		{
-			"<leader>9vp",
+			"<leader>9p",
 			function()
 				require("99").visual_prompt() -- not working ATM
 			end,
@@ -74,7 +66,7 @@ return {
 			desc = "99: Visual prompt.",
 		},
 		{
-			"<leader>9fd",
+			"<leader>9d",
 			function()
 				require("99").fill_in_function()
 			end,
@@ -85,7 +77,7 @@ return {
 	config = function()
 		local _99 = require("99")
 		_99.setup({
-			model = "github-copilot/gpt-4o", -- refer models.dev for naming convention
+			model = "github-copilot/auto", -- refer models.dev for naming convention
 			provider = _99.Providers.OpenCodeProvider,
 			display_errors = true,
 			logger = {

@@ -10,7 +10,7 @@ return {
 		formatters_by_ft = {
 			lua = { "stylua" },
 			python = { "isort", "black" },
-			go = { "goimports", "gofumpt" },
+			go = { "goimports", "gofmt" },
 			rust = { "rustfmt" },
 		},
 		format_on_save = {

@@ -15,8 +15,8 @@ return {
 				pick = nil,
 				keys = {
 					{ icon = " 󱐌  ", key = "s", desc = "restore-Session", action = ":AutoSession search <CR>" },
-					{ icon = "   ", key = "r", desc = "Recent(s)", action = ":FzfLua oldfiles <CR>" },
-					{ icon = "   ", key = "H", desc = "checkHealth.", action = ":checkhealth <CR>" },
+					-- { icon = "   ", key = "r", desc = "Recent(s)", action = ":FzfLua oldfiles <CR>" },
+					{ icon = "   ", key = "H", desc = "checkHealth.", action = ":checkhealth" },
 					{ icon = "   ", key = "R", desc = "Lanuch a REPL.", action = ":Repl" },
 					{ icon = " 󰈆  ", key = "q", desc = "Quit", action = ":qa" },
 				},
