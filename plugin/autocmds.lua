@@ -22,6 +22,14 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 	end,
 })
 
+-- I don't need a completion for editing markdown!
+vim.api.nvim_create_autocmd("BufEnter", {
+	pattern = "*.md",
+	callback = function()
+		vim.b.completion = false
+	end,
+})
+
 -- copilot:
 vim.api.nvim_create_autocmd("User", {
 	pattern = "BlinkCmpMenuOpen",
