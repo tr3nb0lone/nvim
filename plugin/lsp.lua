@@ -18,6 +18,8 @@ for _, file in ipairs(vim.fn.globpath(lsp_dir, "*.lua", false, true)) do
 end
 
 vim.lsp.enable(lsp_files)
+-- this is wrong in so many ways
+-- vim.lsp.disable("nil_ls")
 
 -- INFO: fixes the problem I face when opening *.nix files
 
